@@ -1,0 +1,49 @@
+{
+  "version": "v_ab_minimal_v1",
+  "meta": {
+    "purpose": "Minimal A/B upgrade codex with low behavior drift",
+    "style": "concise, evidence-first, non-checklist"
+  },
+  "rules": [
+    {
+      "rule_id": "M001",
+      "rule_type": "anti_hallucination",
+      "title": "Evidence first",
+      "priority": 1.0,
+      "status": "active",
+      "instruction": {
+        "summary": "Only report findings supported by whole-image and region evidence; avoid speculative or weakly supported claims."
+      }
+    },
+    {
+      "rule_id": "M002",
+      "rule_type": "compression_rule",
+      "title": "Keep report compact",
+      "priority": 0.98,
+      "status": "active",
+      "instruction": {
+        "summary": "Keep total report length compact, focusing on the single dominant abnormality and only the most relevant negatives."
+      }
+    },
+    {
+      "rule_id": "M003",
+      "rule_type": "anti_checklist",
+      "title": "Avoid checklist style",
+      "priority": 0.97,
+      "status": "active",
+      "instruction": {
+        "summary": "Avoid exhaustive organ-by-organ enumeration or synonym stacking; use natural benchmark-style phrasing."
+      }
+    },
+    {
+      "rule_id": "M004",
+      "rule_type": "negative_case_bias",
+      "title": "Canonical negative wording",
+      "priority": 0.8,
+      "status": "active",
+      "instruction": {
+        "summary": "If truly no acute cardiopulmonary abnormality is evident, prefer concise canonical negative impression wording."
+      }
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "version": "v_curated_region_observation_codex_v1",
+  "meta": {
+    "purpose": "Curated codex for chest X-ray report generation, emphasizing region- and observation-oriented coverage with light but practical guardrails.",
+    "style": "simple, observation-oriented, conservative, clinically standard",
+    "selection_principles": [
+      "Keep rules that help systematic region coverage in chest radiograph reading.",
+      "Keep rules that reduce unsupported additions and broad unsupported negatives.",
+      "Prefer objective radiographic wording over overly strong diagnosis when evidence is limited.",
+      "Retain practical device and postsurgical checks because they often matter in real reports.",
+      "Promote several useful observation rules from shadow to active for experimentation."
+    ],
+    "source": "Curated from uploaded new_rulebank.json"
+  },
+  "rules": [
+    {
+      "rule_id": "O001",
+      "rule_type": "observation_template",
+      "title": "For the lungs and airspaces, try to check these findings",
+      "priority": 0.9,
+      "status": "active",
+      "instruction": {
+        "summary": "For the lungs and airspaces, try to check for focal consolidation or opacity, atelectatic or volume-loss change, diffuse interstitial or alveolar opacity, edema, nodules or masses, scarring, hyperinflation, and subtle apical or basilar abnormality if visible."
+      }
+    },
+    {
+      "rule_id": "O002",
+      "rule_type": "observation_template",
+      "title": "For the pleura and costophrenic angles, try to check these findings",
+      "priority": 0.9,
+      "status": "active",
+      "instruction": {
+        "summary": "For the pleura and costophrenic angles, try to check for pleural effusion, costophrenic angle blunting, pneumothorax, pleural thickening, or other subtle pleural abnormality if visible."
+      }
+    },
+    {
+      "rule_id": "O003",
+      "rule_type": "observation_template",
+      "title": "For the heart and mediastinum, try to check these findings",
+      "priority": 0.86,
+      "status": "active",
+      "instruction": {
+        "summary": "For the heart and mediastinum, try to check heart size appearance, cardiomediastinal silhouette, mediastinal contours, mediastinal widening or shift, and obvious aortic contour abnormality or calcification."
+      }
+    },
+    {
+      "rule_id": "O004",
+      "rule_type": "observation_template",
+      "title": "For the hila and pulmonary vasculature, try to check these findings",
+      "priority": 0.78,
+      "status": "active",
+      "instruction": {
+        "summary": "For the hila and pulmonary vasculature, try to check for hilar enlargement or asymmetry, and vascular congestion or prominence if visible."
+      }
+    },
+    {
+      "rule_id": "O005",
+      "rule_type": "observation_template",
+      "title": "For the airway, try to check these findings",
+      "priority": 0.72,
+      "status": "active",
+      "instruction": {
+        "summary": "For the airway, try to check tracheal position and any obvious deviation."
+      }
+    },
+    {
+      "rule_id": "O006",
+      "rule_type": "observation_template",
+      "title": "For the diaphragm and upper abdomen, try to check these findings",
+      "priority": 0.7,
+      "status": "active",
+      "instruction": {
+        "summary": "For the diaphragm and upper abdomen, try to check for hemidiaphragm elevation and visible subdiaphragmatic free air."
+      }
+    },
+    {
+      "rule_id": "O007",
+      "rule_type": "observation_template",
+      "title": "For the chest wall, bones, and soft tissues, try to check these findings",
+      "priority": 0.68,
+      "status": "active",
+      "instruction": {
+        "summary": "For the chest wall, bones, and soft tissues, try to check for acute osseous abnormality, remote rib fracture deformity, chronic bony change, subcutaneous emphysema, and breast or nipple shadows when relevant."
+      }
+    },
+    {
+      "rule_id": "O008",
+      "rule_type": "observation_template",
+      "title": "For devices and postsurgical material, try to check these findings",
+      "priority": 0.84,
+      "status": "active",
+      "instruction": {
+        "summary": "For devices and postsurgical material, try to check for lines, tubes, leads, clips, wires, drains, valves, or stents, and note their general presence and position when relevant."
+      }
+    },
+    {
+      "rule_id": "O009",
+      "rule_type": "observation_template",
+      "title": "For focal lung opacity, try to report conservatively",
+      "priority": 0.76,
+      "status": "active",
+      "instruction": {
+        "summary": "When a focal lung opacity is supported, prefer concise radiographic observation wording such as focal opacity or focal airspace opacity unless a stronger diagnosis is clearly supported."
+      }
+    },
+    {
+      "rule_id": "O010",
+      "rule_type": "observation_template",
+      "title": "For pleural findings, try to report conservatively",
+      "priority": 0.76,
+      "status": "active",
+      "instruction": {
+        "summary": "When pleural abnormality is supported, prefer concise radiographic wording such as pleural effusion, pleural blunting, pleural thickening, or small pneumothorax as appropriate."
+      }
+    },
+    {
+      "rule_id": "O011",
+      "rule_type": "observation_template",
+      "title": "For the cardiomediastinal silhouette, try not to undercall visible abnormality",
+      "priority": 0.74,
+      "status": "active",
+      "instruction": {
+        "summary": "For the cardiomediastinal silhouette, try to note visible enlargement, widening, or abnormal contour when clearly supported by the whole image."
+      }
+    },
+    {
+      "rule_id": "G001",
+      "rule_type": "light_guardrail",
+      "title": "Try to keep left and right findings consistent",
+      "priority": 0.9,
+      "status": "active",
+      "instruction": {
+        "summary": "If the report mentions sided findings, try to keep the laterality correct and consistent."
+      }
+    },
+    {
+      "rule_id": "G002",
+      "rule_type": "light_guardrail",
+      "title": "Try to keep Findings and Impression consistent",
+      "priority": 0.9,
+      "status": "active",
+      "instruction": {
+        "summary": "Try to keep the impression aligned with the findings described in the report."
+      }
+    },
+    {
+      "rule_id": "G003",
+      "rule_type": "light_guardrail",
+      "title": "Try to mention only supported findings",
+      "priority": 0.96,
+      "status": "active",
+      "instruction": {
+        "summary": "Try to mention only findings that are supported by the whole image and available evidence, and avoid unsupported additions."
+      }
+    },
+    {
+      "rule_id": "G004",
+      "rule_type": "light_guardrail",
+      "title": "Try not to mention the input presentation format",
+      "priority": 0.8,
+      "status": "active",
+      "instruction": {
+        "summary": "The report should not mention image numbers, collage format, crops, segmentation view, bounding boxes, detectors, heuristics, or other input presentation details."
+      }
+    },
+    {
+      "rule_id": "G005",
+      "rule_type": "light_guardrail",
+      "title": "Try to keep findings objective",
+      "priority": 0.88,
+      "status": "active",
+      "instruction": {
+        "summary": "Try to describe findings using objective radiographic observations, especially when the evidence does not clearly support a stronger diagnostic label."
+      }
+    },
+    {
+      "rule_id": "G007",
+      "rule_type": "light_guardrail",
+      "title": "Try not to add broad unsupported negative statements",
+      "priority": 0.94,
+      "status": "active",
+      "instruction": {
+        "summary": "Try not to add broad negative statements such as no pleural effusion, no pneumothorax, no focal consolidation, or no pulmonary edema unless they are reasonably supported by the whole image."
+      }
+    },
+    {
+      "rule_id": "G008",
+      "rule_type": "light_guardrail",
+      "title": "Try not to add recommendations or follow-up advice",
+      "priority": 0.9,
+      "status": "active",
+      "instruction": {
+        "summary": "Try not to add recommendations, follow-up advice, or further evaluation statements in the report."
+      }
+    },
+    {
+      "rule_id": "G009",
+      "rule_type": "light_guardrail",
+      "title": "Try not to translate enlarged cardiac silhouette directly into cardiomegaly",
+      "priority": 0.84,
+      "status": "active",
+      "instruction": {
+        "summary": "If the image shows an enlarged cardiac silhouette, try not to label it as cardiomegaly unless heart enlargement is clearly supported by the whole image."
+      }
+    },
+    {
+      "rule_id": "G010",
+      "rule_type": "light_guardrail",
+      "title": "Try to keep location and severity statements consistent",
+      "priority": 0.86,
+      "status": "active",
+      "instruction": {
+        "summary": "If the report mentions location or severity, try to keep those descriptions internally consistent with the supported findings."
+      }
+    },
+    {
+      "rule_id": "G011",
+      "rule_type": "light_guardrail",
+      "title": "Try to state no acute abnormality only when overall support is adequate",
+      "priority": 0.82,
+      "status": "active",
+      "instruction": {
+        "summary": "If concluding that there is no acute cardiopulmonary abnormality or no acute process, try to do so only when the overall image supports that broad conclusion."
+      }
+    }
+  ]
+}

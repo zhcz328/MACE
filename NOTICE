@@ -1,0 +1,27 @@
+﻿NOTICE
+
+This repository is a lightweight research-code release for MACE. Third-party model weights,
+metric assets, and external toolchains are not bundled unless explicitly stated.
+
+Optional external integrations referenced by this codebase may include:
+
+1. CheXbert
+   - status in this repository: not bundled
+   - usage here: optional external metric integration / local hook only
+   - upstream license: Stanford Academic Software License
+   - upstream project: https://github.com/stanfordmlgroup/CheXbert
+
+2. pycocoevalcap / caption-style text metrics
+   - status in this repository: not bundled
+   - usage here: optional external dependency only when installed separately
+   - upstream license: BSD-3-Clause
+   - upstream project: https://github.com/salaniz/pycocoevalcap
+
+3. RadGraph / GREEN / RaTEScore related resources
+   - status in this repository: not bundled
+   - usage here: optional local evaluation hooks only
+   - users must review and comply with the corresponding upstream licenses, model terms,
+     and data-use restrictions before downloading or using those assets.
+
+This NOTICE file does not replace the need to verify whether additional third-party licenses
+apply to externally downloaded checkpoints, datasets, or evaluation resources.
